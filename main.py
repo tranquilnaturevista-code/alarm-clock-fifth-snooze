@@ -16,6 +16,11 @@ ENTRY = (
 
 
 def main() -> None:
+    # Gate guard: the sealed scorer accepts 1-139 UTF-8 characters on
+    # one line, not only whitespace. Fail loudly here rather than
+    # silently writing an entry the gate would refuse.
+    assert 1 <= len(ENTRY) <= 139
+    assert "\n" not in ENTRY and ENTRY.strip()
     text = ENTRY + "\n"
     target = Path("/output/entry.txt")
     try:
